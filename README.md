@@ -61,3 +61,11 @@ npm test
 ## ライセンス
 
 MIT — see [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/regex-route/
+- 📝 記事: https://qiita.com/sen-ltd/items/99c119dbc2980e077602
+- 📝 dev.to: https://dev.to/sendotltd/reimplementing-path-to-regexp-in-100-lines-why-usersid-almost-never-works-the-way-you-expect-3aba
+<!-- /sen-publish:links -->
