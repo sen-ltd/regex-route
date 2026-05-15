@@ -1,0 +1,12 @@
+{
+  "name": "regex-route",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Express-style route pattern tester in the browser. Compile /users/:id into a regex, test it against any URL, see the extracted params.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8094"
+  },
+  "license": "MIT"
+}

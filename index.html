@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>regex-route — Express ルートパターンのテスター</title>
+    <meta name="description" content="Express スタイルの route パターン /users/:id を入力 → 任意の URL でマッチ判定 + 抽出 params を表示。修飾子 ? や inline regex :id(\\d+) も対応した、ブラウザだけで動く約 350 行のツール。" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>regex-route</h1>
+        <p class="lede">
+          <strong>Express スタイルの route パターン</strong> をブラウザでテスト。
+          <code>/users/:id</code> を書く → 候補 URL を貼る → 各 URL について
+          <strong>マッチ判定 + 抽出 params</strong> がリアルタイムに表示される。
+          修飾子 <code>?</code> と inline regex <code>:id(\d+)</code> に対応。
+          path-to-regexp@6 のサブセット。
+        </p>
+      </header>
+
+      <section class="input-section">
+        <div class="row">
+          <label class="field">
+            <span class="label">パターン</span>
+            <input
+              id="pattern"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              value="/users/:id(\d+)"
+            />
+          </label>
+        </div>
+        <div class="compile-info" id="compile-info"></div>
+      </section>
+
+      <section class="urls-section">
+        <div class="row">
+          <label class="field full">
+            <span class="label">テスト URL (1 行 1 個)</span>
+            <textarea
+              id="urls"
+              rows="7"
+              spellcheck="false"
+              autocorrect="off"
+              autocapitalize="off"
+            >/users/42
+/users/abc
+/users
+/users/42?include=author
+/users/%E5%B1%B1%E7%94%B0
+/posts/2026/05/16
+/files/a/b/c.txt</textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <table class="results">
+          <thead>
+            <tr>
+              <th>status</th>
+              <th>URL</th>
+              <th>params / note</th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+      </section>
+
+      <section class="samples-section">
+        <span class="label">サンプル:</span>
+        <button class="sample" data-pattern="/users/:id">/users/:id</button>
+        <button class="sample" data-pattern="/users/:id(\d+)">/users/:id(\d+)</button>
+        <button class="sample" data-pattern="/users/:id?">/users/:id?</button>
+        <button class="sample" data-pattern="/api/:version(v\d+)/users/:id">/api/:version(v\d+)/users/:id</button>
+        <button class="sample" data-pattern="/posts/:year/:month/:day">/posts/:year/:month/:day</button>
+        <button class="sample" data-pattern="/files/*">/files/*</button>
+      </section>
+
+      <footer>
+        <p>
+          純粋ロジック (<code>compilePath</code> / <code>matchPath</code> /
+          <code>findMatchingParen</code>) は
+          <a href="https://github.com/sen-ltd/regex-route/blob/main/route.js">route.js</a>
+          に分離して 23 ケースの <code>node --test</code> でカバー。
+          DOM 側は <code>script.js</code>。
+        </p>
+        <p>
+          <a href="https://github.com/sen-ltd/regex-route">source</a> ·
+          built by <a href="https://sen.ltd">SEN LLC</a>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

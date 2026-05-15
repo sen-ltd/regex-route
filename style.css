@@ -1,0 +1,184 @@
+:root {
+  --bg: #0e1116;
+  --surface: #161b22;
+  --surface-2: #1f2630;
+  --border: #2a323d;
+  --text: #e6edf3;
+  --text-dim: #9aa6b2;
+  --accent: #58a6ff;
+  --ok: #57c98a;
+  --warn: #d29922;
+  --bad: #f85149;
+  --code: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Yu Gothic UI", system-ui, sans-serif;
+}
+
+main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+header { margin-bottom: 18px; }
+h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+.lede { margin: 0; color: var(--text-dim); max-width: 760px; }
+.lede strong { color: var(--text); }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: var(--code); font-size: 12.5px;
+  background: var(--surface-2); padding: 1px 5px; border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.row { display: flex; gap: 12px; }
+.field { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.field.full { flex: 1; }
+
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+input[type="text"], textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--code);
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.18);
+}
+
+input[type="text"] { width: 100%; }
+
+textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.compile-info {
+  margin-top: 8px;
+  font-family: var(--code);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.compile-info.error {
+  color: var(--bad);
+}
+
+.compile-info code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+}
+
+/* ────────── results ────────── */
+
+.results-section { padding: 0; overflow: hidden; }
+
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--code);
+  font-size: 12.5px;
+}
+
+.results th, .results td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.results th {
+  background: var(--surface-2);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.results tr:last-child td { border-bottom: none; }
+
+.status-chip {
+  display: inline-block;
+  min-width: 64px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-chip.match { background: rgba(87, 201, 138, 0.15); color: var(--ok); border: 1px solid var(--ok); }
+.status-chip.no-match { background: rgba(248, 81, 73, 0.15); color: var(--bad); border: 1px solid var(--bad); }
+.status-chip.empty { background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--border); }
+
+.params {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  font-size: 12px;
+}
+
+.params .pname { color: var(--accent); }
+.params .pval { color: var(--text); word-break: break-all; }
+.params .pval.null { color: var(--text-dim); font-style: italic; }
+
+.url-cell { word-break: break-all; max-width: 360px; }
+.query-tag { color: var(--text-dim); font-size: 11px; }
+
+.note { color: var(--text-dim); font-size: 11.5px; }
+
+/* ────────── samples ────────── */
+
+.samples-section {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+
+.samples-section .label { margin-right: 6px; }
+
+.sample {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--code);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.sample:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ────────── footer ────────── */
+
+footer { margin-top: 24px; font-size: 12.5px; color: var(--text-dim); }
+footer p { margin: 4px 0; }
